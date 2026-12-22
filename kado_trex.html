@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eee5ff">
+<title>A Little World for T-Rex 💜</title>
+<style>
+:root{--lav:#eee5ff;--lav2:#d9c6ff;--deep:#7655a8;--ink:#49385f;--pink:#f8d9ee;--white:#fffaff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:linear-gradient(135deg,#f8f1ff,#e9ddff 48%,#fff0f7);min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.star{position:absolute;color:#fff;font-size:14px;opacity:.8;animation:twinkle 3s infinite alternate}@keyframes twinkle{to{opacity:.2;transform:scale(.7)}}main{position:relative;z-index:1;max-width:850px;margin:auto;padding:24px 16px 60px}.hero,.panel{background:#ffffffd9;border:1px solid #fff;border-radius:28px;box-shadow:0 14px 40px #8064a51c;padding:28px;margin:18px 0;text-align:center;backdrop-filter:blur(8px)}.hero{padding:48px 24px}.dino{font-size:76px;display:block;filter:drop-shadow(0 8px 5px #a58acb44);animation:bob 2.5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-9px) rotate(-3deg)}}h1{font-size:clamp(2rem,7vw,3.7rem);margin:12px 0;color:var(--deep)}h2{color:var(--deep);margin:0 0 12px;font-size:1.8rem}.eyebrow{letter-spacing:3px;text-transform:uppercase;font:600 .72rem Arial,sans-serif;color:#9b80c2}.lead{font-size:1.1rem;line-height:1.8;max-width:600px;margin:12px auto 22px}.btn{border:0;border-radius:999px;padding:13px 21px;background:var(--deep);color:white;box-shadow:0 5px 14px #7655a833;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn.secondary{background:#eadfff;color:var(--deep);box-shadow:none}.btn.danger{background:#f7e0eb;color:#9c4d72;box-shadow:none}.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 24px}.nav button{border:1px solid #e5d8f7;background:#ffffffb8;color:var(--deep);border-radius:999px;padding:9px 13px;font: .85rem Arial,sans-serif}.nav button:hover{background:#eadfff}.section{scroll-margin-top:15px}.hint{font: .88rem/1.6 Arial,sans-serif;color:#806d96}.uploadbox{border:2px dashed #c9b5e9;border-radius:20px;padding:22px;background:#faf7ff;margin:16px 0}.uploadbox input{max-width:100%;margin:10px auto;display:block}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:18px}.photo{background:#fff;padding:8px;border-radius:16px;box-shadow:0 5px 15px #70528a18}.photo img{width:100%;height:170px;object-fit:cover;border-radius:11px;display:block}.photo button{margin-top:8px;font: .78rem Arial,sans-serif;padding:7px 10px}.letter{font-size:1.08rem;line-height:1.95;text-align:left;white-space:pre-line;background:#fffaff;border-radius:18px;padding:22px;border:1px solid #f0e7fa}.cake{font-size:84px;margin:8px}.wish{font-size:1.1rem;line-height:1.8}.gamebox{background:#faf7ff;border-radius:18px;padding:20px}.choices{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0}.choice{font-size:30px;border:2px solid #e3d5f5;background:white;border-radius:14px;width:72px;height:72px}.choice:focus,.choice:hover{background:#eee5ff}.footer{text-align:center;color:#8b76a6;font: .8rem Arial,sans-serif;margin-top:28px}.hidden{display:none!important}audio{width:min(100%,420px);margin:12px auto}.small{font: .8rem/1.5 Arial,sans-serif;color:#8b789d}
+@media(max-width:520px){.hero,.panel{padding:23px 17px}.hero{padding:38px 18px}.photo img{height:145px}.nav button{font-size:.78rem;padding:8px 10px}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<main>
+  <section class="hero">
+    <span class="eyebrow">a little surprise made with love</span>
+    <span class="dino" aria-label="Dinosaurus">🦖</span>
+    <h1>Happy Birthday,<br>My Little T-Rex!</h1>
+    <p class="lead">Untuk dinosaurus kecil yang tangannya mungil, tapi kalau marah rasanya bisa mengguncang dunia. Hari ini, tugasmu cuma satu: bahagia. 💜</p>
+    <button class="btn" onclick="document.getElementById('surprise').scrollIntoView({behavior:'smooth'})">Buka kejutanmu ✨</button>
+  </section>
+
+  <nav class="nav" aria-label="Navigasi halaman">
+    <button onclick="go('surprise')">Kejutan</button><button onclick="go('memories')">Album kita</button><button onclick="go('game')">Mini game</button><button onclick="go('wish')">Make a wish</button><button onclick="go('letter')">Surat kecil</button>
+  </nav>
+
+  <section class="panel section" id="surprise">
+    <span class="eyebrow">surprise number one</span><h2>Ada sesuatu untukmu 🎁</h2>
+    <div class="cake">🎁</div>
+    <p class="lead">Sebelum lanjut, tarik napas dulu. Jangan buru-buru marah, T-Rex. Hehehe.</p>
+    <button class="btn" id="giftBtn">Buka hadiah kecil</button>
+    <p id="giftText" class="wish hidden">Plot twist: hadiah terbesarnya bukan barang, tapi doa-doa baik yang semoga selalu menemukan jalan menuju kamu. 💜</p>
+  </section>
+
+  <section class="panel section" id="memories">
+    <span class="eyebrow">our little scrapbook</span><h2>Album Kenangan 📸</h2>
+    <p class="hint">Tambahkan foto kalian dari galeri HP atau laptop. Foto akan tampil di sini selama halaman ini dibuka. Pilih foto yang ingin kamu kenang. 💜</p>
+    <div class="uploadbox">
+      <label for="photoInput"><strong>＋ Pilih foto kenangan</strong></label>
+      <input id="photoInput" type="file" accept="image/*" multiple>
+      <p class="small">Bisa pilih beberapa foto sekaligus. Foto diproses di browser perangkat ini.</p>
+    </div>
+    <div id="gallery" class="gallery"><p class="hint" id="emptyGallery">Album kalian masih kosong. Tambahkan foto pertama untuk mengisinya. 🌷</p></div>
+  </section>
+
+  <section class="panel section" id="game">
+    <span class="eyebrow">a tiny game for you</span><h2>Tangkap hati T-Rex! 💗</h2>
+    <div class="gamebox">
+      <p class="wish">Pilih satu kotak. Siapa tahu ada pesan rahasia di dalamnya.</p>
+      <div class="choices">
+        <button class="choice" aria-label="Pilihan satu" onclick="pick(0)">🎀</button>
+        <button class="choice" aria-label="Pilihan dua" onclick="pick(1)">🎁</button>
+        <button class="choice" aria-label="Pilihan tiga" onclick="pick(2)">🌷</button>
+      </div>
+      <p id="gameResult" class="wish" aria-live="polite">Psst... pilih satu, jangan pakai jurus mengaum! 🦖</p>
+      <button class="btn secondary" onclick="resetGame()">Main lagi</button>
+    </div>
+  </section>
+
+  <section class="panel section" id="wish">
+    <span class="eyebrow">make a wish</span><h2>Waktunya berdoa ✨</h2>
+    <div class="cake">🎂</div>
+    <p class="wish">Pejamkan mata sebentar, buat satu harapan, lalu tiup lilinnya dengan penuh keyakinan.</p>
+    <button class="btn" id="candleBtn">Tiup lilinnya! 🕯️</button>
+    <p id="wishText" class="wish hidden">Semoga hal-hal baik selalu mendekatimu. Semoga langkahmu dimudahkan, hatimu dikuatkan, dan kamu punya banyak alasan untuk tersenyum. Selamat bertambah usia, T-Rex! 💜</p>
+  </section>
+
+  <section class="panel section" id="letter">
+    <span class="eyebrow">a letter just for you</span><h2>Surat kecil untuk T-Rex 💌</h2>
+    <div class="letter">Selamat ulang tahun, T-Rex kecil. 🦖💜
+
+Semoga di usia yang baru ini, kamu selalu diberi kesehatan, kebahagiaan, dan kekuatan untuk melewati apa pun yang sedang kamu usahakan.
+
+Terima kasih sudah menjadi seseorang dengan segala keunikanmu. Bahkan hal-hal kecil tentangmu bisa menjadi kenangan yang diam-diam disimpan baik-baik.
+
+Aku nggak tahu semua hal yang akan terjadi ke depannya, tapi untuk hari ini, aku berharap dunia memperlakukanmu dengan lembut. Semoga banyak pintu baik terbuka untukmu, semoga doa-doamu menemukan jawabannya, dan semoga kamu tidak lupa bahwa dirimu pantas mendapatkan hal-hal baik.
+
+Jangan terlalu sering marah, ya. Kasihan dunia, belum tentu siap menghadapi T-Rex dengan tangan mungil. Hehehe. 😭
+
+Sekali lagi, selamat ulang tahun. Tetap jadi dirimu, dan semoga bahagia selalu menemukanmu.
+
+—with a little love, from someone who cares. ♡</div>
+    <p class="small">Kamu boleh mengubah isi surat ini langsung di file HTML sebelum membagikannya.</p>
+  </section>
+
+  <section class="panel">
+    <span class="eyebrow">one last thing</span><h2>Peluk jauh untukmu! 🫶</h2>
+    <p class="lead">Kalau hari ini terasa melelahkan, semoga halaman kecil ini bisa jadi salah satu alasan untuk tersenyum.</p>
+    <div style="font-size:34px">💜 🦖 🌷 ✨</div>
+    <button class="btn secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">Kembali ke awal ↑</button>
+  </section>
+
+  <section class="panel">
+    <h2>Musik untuk menemani 🎶</h2>
+    <p class="hint">Opsional: pilih file musik MP3 dari perangkatmu. Musik hanya diputar setelah kamu menekan tombol play.</p>
+    <input id="musicInput" type="file" accept="audio/*">
+    <audio id="player" controls class="hidden"></audio>
+  </section>
+  <p class="footer">Made with a little love for T-Rex · 💜</p>
+</main>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<34;i++){const s=document.createElement('span');s.className='star';s.textContent=['✦','✧','·','♡'][i%4];s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';stars.appendChild(s)}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+document.getElementById('giftBtn').addEventListener('click',()=>{document.getElementById('giftText').classList.remove('hidden');document.getElementById('giftBtn').textContent='Hadiah terbuka 💜'})
+document.getElementById('candleBtn').addEventListener('click',()=>{document.getElementById('wishText').classList.remove('hidden');document.getElementById('candleBtn').textContent='Lilin sudah ditiup ✨'})
+const input=document.getElementById('photoInput'),gallery=document.getElementById('gallery'),empty=document.getElementById('emptyGallery');let urls=[];
+input.addEventListener('change',()=>{[...input.files].forEach(file=>{if(!file.type.startsWith('image/'))return;const url=URL.createObjectURL(file);urls.push(url);empty?.remove();const card=document.createElement('div');card.className='photo';const img=document.createElement('img');img.src=url;img.alt='Foto kenangan';const del=document.createElement('button');del.className='btn danger';del.textContent='Hapus foto';del.addEventListener('click',()=>{URL.revokeObjectURL(url);urls=urls.filter(x=>x!==url);card.remove();if(!gallery.querySelector('.photo')){const p=document.createElement('p');p.className='hint';p.textContent='Album kalian masih kosong. Tambahkan foto pertama untuk mengisinya. 🌷';gallery.appendChild(p)}});card.append(img,del);gallery.appendChild(card)});input.value=''})
+const messages=['Ketemu! Ada satu hati yang diam-diam ikut merayakanmu. 💗','Hadiahmu: semoga hari-harimu dipenuhi hal baik. 🎁','Bukan dinosaurus biasa—kamu spesial dengan caramu sendiri. 🦖'];function pick(n){document.getElementById('gameResult').textContent=messages[n]}function resetGame(){document.getElementById('gameResult').textContent='Psst... pilih satu, jangan pakai jurus mengaum! 🦖'}
+const musicInput=document.getElementById('musicInput'),player=document.getElementById('player');let audioUrl;musicInput.addEventListener('change',()=>{const file=musicInput.files[0];if(!file)return;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(file);player.src=audioUrl;player.classList.remove('hidden');player.load()});
+</script>
+</body>
+</html>
